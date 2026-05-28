@@ -1,36 +1,247 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EduGeeks AI Educational Assistant
+
+An advanced educational platform powered by AI, featuring a chat assistant, quiz generation, student registration, and analytics dashboard.
+
+## Features
+
+- **AI Chat Assistant** - Answer questions, generate quizzes, summarize notes
+- **Student Registration** - Register students with email notifications
+- **Analytics Dashboard** - Track key metrics and analytics
+- **Email Notifications** - AI-generated welcome emails for new students
+- **Firebase Integration** - Secure student data storage
+- **Gemini Integration** - Gemini-powered educational content
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router)
+- **Backend**: Next.js API Routes
+- **Database**: Firebase Firestore
+- **AI**: OpenAI API
+- **Email**: Nodemailer
+- **Notifications**: Nodemailer/Twilio
+- **Deployment**: Vercel
+
+## Installation
+
+```bash
+# Clone repository
+git clone <repo-url>
+cd edugeeks-ai-assistant
+
+# Install dependencies
+npm install
+
+# Create .env.local file
+cp .env.example .env.local
+```
+
+## Environment Variables
+
+Create a `.env.local` file with:
+
+```env
+# Gemini
+GEMINI_API_KEY=your_gemini_api_key
+
+# Firebase
+FIREBASE_API_KEY=your_firebase_api_key
+FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
+FIREBASE_PROJECT_ID=your_firebase_project_id
+FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
+FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
+FIREBASE_APP_ID=your_firebase_app_id
+
+# Email Service
+EMAIL_USER=your_gmail@gmail.com
+EMAIL_PASS=your_gmail_app_password
+
+# Twilio (Optional)
+TWILIO_SID=your_twilio_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE=your_twilio_phone_number
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── page.js                 # Home page with chat assistant
+│   ├── register/page.js        # Student registration page
+│   ├── dashboard/page.js       # Analytics dashboard
+│   ├── layout.js               # Root layout with navbar
+│   └── api/
+│       ├── chat/route.js       # AI chat endpoint
+│       ├── register/route.js   # Student registration endpoint
+│       └── notify/route.js     # Email notification endpoint
+├── components/
+│   ├── ChatBox.js              # AI chat component
+│   ├── RegisterForm.js         # Registration form component
+│   └── Navbar.js               # Navigation bar
+└── lib/
+    ├── firebase.js             # Firebase configuration
+    └── gemini.js               # Gemini client setup
+```
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Description |
+|-------|-------------|
+| `/` | AI Chat Assistant |
+| `/register` | Student Registration Form |
+| `/dashboard` | Analytics Dashboard |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### POST `/api/chat`
+AI chat endpoint for answering questions, generating quizzes, and summarizing notes.
 
-## Deploy on Vercel
+**Request Body:**
+```json
+{
+  "message": "Your query or content",
+  "mode": "answer|quiz|summary"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Response:**
+```json
+{
+  "success": true,
+  "reply": "AI-generated response"
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### POST `/api/register`
+Register a new student and trigger welcome email.
+
+**Request Body:**
+```json
+{
+  "name": "Student Name",
+  "email": "student@example.com",
+  "phone": "1234567890",
+  "subject": "Mathematics"
+}
+```
+
+### POST `/api/notify`
+Send AI-generated welcome email to new student.
+
+## Features Detail
+
+### Chat Assistant Modes
+
+1. **Answer Questions** - Get detailed answers with low hallucination risk
+2. **Generate Quiz** - Create 5 quiz questions with answers
+3. **Summarize Notes** - Convert lengthy content into bullet points
+
+### Hallucination Prevention
+
+- Low temperature setting (0.4)
+- Restrictive system prompts
+- Context-aware responses
+- Structured outputs
+- Input validation
+
+### Dashboard Metrics
+
+- Total registered students
+- Quiz requests count
+- Notifications sent
+- Recent activity feed
+
+## Security Features
+
+- API keys stored in environment variables
+- Server-side OpenAI calls
+- Input validation on all endpoints
+- Firebase authentication ready
+- Sensitive data hidden from frontend
+
+## Development
+
+```bash
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Run linter
+npm run lint
+```
+
+## Deployment
+
+### Deploy to Vercel
+
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel
+```
+
+## Future Enhancements
+
+- [ ] Redis caching for performance
+- [ ] Queue system using BullMQ
+- [ ] Firebase Authentication
+- [ ] WebSockets for real-time updates
+- [ ] Docker containerization
+- [ ] CI/CD with GitHub Actions
+- [ ] Voice AI using Web Speech API
+- [ ] Multilingual support (Hindi/English)
+- [ ] AI-generated learning roadmaps
+- [ ] Real-time analytics charts
+- [ ] WhatsApp notifications via Twilio
+
+## Troubleshooting
+
+### OpenAI API Errors
+- Verify API key is correct
+- Check account has credits
+- Ensure rate limits aren't exceeded
+
+### Firebase Connection Issues
+- Verify all Firebase config values
+- Check Firestore database rules
+- Ensure API key has proper permissions
+
+### Email Not Sending
+- Enable Gmail app password
+- Add email to trusted senders
+- Check SMTP credentials
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a pull request
+
+## License
+
+MIT License
+
+## Support
+
+For issues and questions, please open an issue on GitHub.
+
+---
+
+Built with ❤️ by EduGeeks Team
